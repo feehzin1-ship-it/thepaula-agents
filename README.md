@@ -2,7 +2,7 @@
 
 **Agentes para o Claude Code que planejam, constroem, revisam e vigiam um sistema em produção. Nenhum publica sozinho.**
 
-![Os seis agentes e o caminho entre eles](docs/agentes.jpg)
+![Os 35 agentes e fluxos, da ideia à produção](docs/time-completo.jpg)
 
 Estes agentes nasceram na construção de um sistema financeiro de verdade, com banco de dados, robôs de automação, API externa com cota e dado pessoal. Cada um tem um papel só. A regra que amarra todos: depois das revisões, quem publica é uma pessoa.
 
@@ -29,6 +29,8 @@ flowchart LR
 ```
 
 ## Os seis agentes de produção
+
+![Os seis agentes de produção](docs/agentes.jpg)
 
 | Agente | O que faz | Escreve código? | Quando chamar |
 |---|---|---|---|
