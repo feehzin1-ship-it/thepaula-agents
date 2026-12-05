@@ -6,6 +6,21 @@
 
 Estes agentes nasceram na construção de um sistema financeiro de verdade, com banco de dados, robôs de automação, API externa com cota e dado pessoal. Cada um tem um papel só. A regra que amarra todos: depois das revisões, quem publica é uma pessoa.
 
+## Os 35, num lugar só
+
+| Frente | Agentes | Onde |
+|---|---|---|
+| Papéis | Analista, Produto, Arquiteto, UX, Dev | [`skills/`](skills/) |
+| Descobrir | Brainstorming, Forjar ideia, Pesquisa, Elicitação, Brief, PRFAQ | [`skills/`](skills/) |
+| Planejar | PRD, UX, Arquitetura, Spec | [`skills/`](skills/) |
+| Fatiar | Épicos e histórias, Sprint | [`skills/`](skills/) |
+| Construir | Build, Build automático, Testes e2e, Contexto | [`skills/`](skills/) |
+| Revisar | Code review, Review, Walkthrough, Retrospectiva, Correção de rumo | [`skills/`](skills/) |
+| Apoio | Party mode, Help, Customize | [`skills/`](skills/) |
+| Produção | Implementador, Integrador, Revisor, Guarda da cota, LGPD, Vigia do robô | [`agents/`](agents/) |
+
+São 29 na pasta `skills/` e 6 na pasta `agents/`: os formatos são diferentes no Claude Code (skill e subagente), por isso ficam separados.
+
 Este repositório tem duas partes:
 
 - **[`agents/`](agents/)**: seis agentes de produção que eu escrevi. Estão em versão genérica, sem nome de empresa, sem segredo e sem caminho de máquina. Cada arquivo traz uma tabela **"Adapte ao seu projeto"** com o que você precisa preencher.
