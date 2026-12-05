@@ -1,12 +1,15 @@
 # thepaula-agents
 
-**Seis agentes para o Claude Code que constroem, revisam e vigiam um sistema em produção. Nenhum publica sozinho.**
+**Agentes para o Claude Code que planejam, constroem, revisam e vigiam um sistema em produção. Nenhum publica sozinho.**
 
 ![Os seis agentes e o caminho entre eles](docs/agentes.jpg)
 
 Estes agentes nasceram na construção de um sistema financeiro de verdade, com banco de dados, robôs de automação, API externa com cota e dado pessoal. Cada um tem um papel só. A regra que amarra todos: depois das revisões, quem publica é uma pessoa.
 
-Aqui eles estão em versão genérica, sem nome de empresa, sem segredo e sem caminho de máquina. Cada arquivo traz uma tabela **"Adapte ao seu projeto"** com o que você precisa preencher.
+Este repositório tem duas partes:
+
+- **[`agents/`](agents/)**: seis agentes de produção que eu escrevi. Estão em versão genérica, sem nome de empresa, sem segredo e sem caminho de máquina. Cada arquivo traz uma tabela **"Adapte ao seu projeto"** com o que você precisa preencher.
+- **[`skills/`](skills/)**: 29 skills de planejamento e construção. São a minha versão customizada do [BMAD-METHOD](https://github.com/bmad-code-org/BMAD-METHOD), projeto de código aberto da BMad Code, LLC.
 
 ## O fluxo
 
@@ -25,7 +28,7 @@ flowchart LR
     V -.-> I
 ```
 
-## Os agentes
+## Os seis agentes de produção
 
 | Agente | O que faz | Escreve código? | Quando chamar |
 |---|---|---|---|
@@ -89,19 +92,61 @@ Os três que só leem podem rodar ao mesmo tempo. O veredito do revisor vem na p
 
 Na prática, o revisor barra de verdade. É comum uma mudança voltar uma ou duas vezes antes de receber o `PODE PUBLICAR`.
 
-## E o planejamento?
+## O método: 29 skills, da ideia à revisão
 
-Estes agentes cuidam de construir, revisar e operar. Para a etapa de planejamento (pesquisa, requisitos, arquitetura e histórias) eu uso o [BMAD-METHOD](https://github.com/bmad-code-org/BMAD-METHOD), um projeto open source da BMad Code, LLC. Ele não faz parte deste repositório: instale pela origem.
+A pasta [`skills/`](skills/) traz a versão do [BMAD-METHOD](https://github.com/bmad-code-org/BMAD-METHOD) que eu uso no dia a dia, renomeada com o prefixo `agentes-felipe-depaula-`. O método é da BMad Code, LLC, e a licença original (MIT) está em [LICENSE-BMAD](LICENSE-BMAD). Para a versão mais nova, use a origem.
+
+| Etapa | Skill | O que faz |
+|---|---|---|
+| Papéis | `agent-analyst` | Analista: pesquisa de mercado, concorrência e requisitos |
+| | `agent-pm` | Produto: cria o PRD e descobre requisitos |
+| | `agent-architect` | Arquiteto: desenho técnico do sistema |
+| | `agent-ux-designer` | UX: experiência e interface |
+| | `agent-dev` | Dev: implementa histórias e mudanças de código |
+| Descobrir | `brainstorming` | Sessão de ideias com técnicas de criatividade |
+| | `forge-idea` | Testa uma ideia crua com personas que procuram os pontos fracos |
+| | `deep-recon` | Pesquisa para apoiar uma decisão: mercado, domínio, técnica, concorrência |
+| | `advanced-elicitation` | Faz a IA reconsiderar a própria resposta: socrático, pre-mortem, red team |
+| | `product-brief` | Cria, atualiza ou valida o brief do produto |
+| | `prfaq` | Working Backwards: o anúncio escrito antes de o produto existir |
+| Planejar | `prd` | Cria, atualiza ou valida o PRD |
+| | `ux` | Registra a visão de UX: aparência e comportamento |
+| | `architecture` | Registra as decisões que mantêm as partes do sistema coerentes |
+| | `spec` | Condensa qualquer entrada numa especificação curta |
+| Fatiar | `create-epics-and-stories` | Quebra os requisitos em épicos e histórias |
+| | `sprint-planning` | Confere se o plano está completo e gera o status da sprint |
+| Construir | `build` | Transforma o trabalho em código funcionando, revisado e verificado |
+| | `build-auto` | Uma iteração de um ciclo de desenvolvimento sem supervisão |
+| | `qa-generate-e2e-tests` | Gera testes automatizados de API e de ponta a ponta |
+| | `project-context` | Prepara as instruções do repositório para os agentes |
+| Revisar | `code-review` | Revisão com vários revisores independentes em paralelo |
+| | `review` | Lentes de revisão: crítica adversarial, casos de borda, lacunas |
+| | `walkthrough` | Conduz a pessoa pela revisão de uma mudança |
+| | `retrospective` | Revê um épico concluído, com evidências |
+| | `correct-course` | Avalia o impacto de uma mudança no meio da sprint |
+| Apoio | `party-mode` | Mesa-redonda entre os agentes |
+| | `help` | Diz onde você está e qual é a próxima skill |
+| | `customize` | Cria e atualiza as customizações das skills |
+
+Para instalar as skills:
+
+```bash
+mkdir -p ~/.claude/skills
+cp -r thepaula-agents/skills/* ~/.claude/skills/
+```
+
+Várias skills chamam scripts da pasta `_bmad` do projeto. Para ter essa base, instale o BMad pela origem (`npx skills add bmad-code-org/BMAD-METHOD --skill bmad`) e rode a configuração dele.
 
 ## Licença
 
-[MIT](LICENSE). Use, adapte e compartilhe.
+- Os agentes de [`agents/`](agents/) e este README: [MIT](LICENSE).
+- As skills de [`skills/`](skills/) derivam do BMAD-METHOD, Copyright (c) 2025 BMad Code, LLC, também sob licença MIT: [LICENSE-BMAD](LICENSE-BMAD). BMad™ e BMad Method™ são marcas da BMad Code, LLC; este repositório não é afiliado nem endossado por ela.
 
 ---
 
 ## English
 
-Six subagents for [Claude Code](https://code.claude.com/docs/en/sub-agents) that build, review and watch a production system. None of them ships on its own: after the reviews, a person decides to publish.
+Agents and skills for [Claude Code](https://code.claude.com/docs/en/sub-agents). The six subagents in `agents/` build, review and watch a production system. None of them ships on its own: after the reviews, a person decides to publish.
 
 - **implementador** builds one slice at a time in its own git worktree, with tests.
 - **integrador** merges parallel branches, keeps both sides of a conflict and renumbers colliding migrations.
@@ -109,5 +154,7 @@ Six subagents for [Claude Code](https://code.claude.com/docs/en/sub-agents) that
 - **guarda-da-cota** audits every call to a rate-limited external API.
 - **lgpd** hunts personal data where it must not live (audit trail, logs, URLs, external AI).
 - **vigia-do-robo** turns a production robot error into cause, fix and regression test.
+
+The `skills/` folder holds my customized copy of the [BMAD-METHOD](https://github.com/bmad-code-org/BMAD-METHOD) skills (planning, building and review workflows), Copyright (c) 2025 BMad Code, LLC, MIT licensed (see `LICENSE-BMAD`). This repository is not affiliated with or endorsed by BMad Code.
 
 The agent files are written in Brazilian Portuguese. Copy `agents/*.md` into `~/.claude/agents/` and fill in the "Adapte ao seu projeto" table in each one.
